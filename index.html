@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Home's Value Today | 1130 Quince Street N, Denver</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #5EA1C3;
+    --blue-light: #8BBFD9;
+    --blue-pale: #EBF4F9;
+    --blue-deep: #3a7ea3;
+    --gold: #FFD372;
+    --gold-dark: #c9971f;
+    --gray: #575B5C;
+    --tan: #85714D;
+    --navy: #3057A7;
+    --navy-dark: #1e3d7a;
+    --white: #ffffff;
+    --off-white: #F8FAFB;
+    --border: #D8E6EF;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    background: var(--off-white);
+    color: var(--gray);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(48,87,167,0.97);
+    backdrop-filter: blur(8px);
+    padding: 0 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.18);
+  }
+  .nav-brand { font-family: 'Playfair Display', serif; font-size: 17px; color: #fff; }
+  .nav-brand span { color: var(--gold); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.72); text-decoration: none;
+    font-size: 11px; font-weight: 400; letter-spacing: 1.3px; text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 55%, var(--blue-deep) 100%);
+    position: relative; overflow: hidden;
+    padding: 72px 48px 68px;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -80px; right: -60px;
+    width: 440px; height: 440px;
+    background: radial-gradient(circle, rgba(255,211,114,0.11) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: ''; position: absolute; bottom: -50px; left: 28%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(94,161,195,0.13) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 960px; margin: 0 auto; position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 4vw, 42px); font-weight: 700;
+    color: #fff; line-height: 1.2; margin-bottom: 8px;
+  }
+  .hero-address { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 38px; }
+
+  .hero-price-block {
+    display: flex; align-items: flex-end; gap: 48px; flex-wrap: wrap;
+  }
+  .hero-range-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(255,255,255,0.5); margin-bottom: 6px;
+  }
+  .hero-range {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px); font-weight: 700;
+    color: var(--gold); line-height: 1;
+  }
+  .hero-range-sub {
+    font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 6px;
+  }
+
+  .hero-divider {
+    width: 1px; height: 72px;
+    background: rgba(255,255,255,0.15);
+    align-self: center;
+  }
+
+  .hero-stat-group { display: flex; gap: 36px; flex-wrap: wrap; }
+  .hero-stat .lbl { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .hero-stat .val { font-size: 18px; font-weight: 500; color: #fff; }
+
+  /* CONTAINER */
+  .container { max-width: 1020px; margin: 0 auto; padding: 0 32px; }
+
+  /* SECTION LABELS */
+  .section-label {
+    font-size: 10px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--blue); margin-bottom: 8px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 600; color: var(--navy);
+    margin-bottom: 22px; line-height: 1.25;
+  }
+
+  /* DIVIDER */
+  .section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border), transparent);
+    margin: 52px 0;
+  }
+
+  /* INTRO SECTION */
+  .intro-section { padding: 56px 0 0; }
+  .intro-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; margin-bottom: 48px; }
+
+  .intro-text p {
+    font-size: 14px; line-height: 1.8; color: var(--gray); margin-bottom: 14px;
+  }
+  .intro-text p:last-child { margin-bottom: 0; }
+
+  .home-specs-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; padding: 26px 28px;
+    align-self: start;
+  }
+  .home-specs-card h3 {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--tan); margin-bottom: 18px; padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .spec-row { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+  .spec-row:last-child { margin-bottom: 0; }
+  .spec-key { font-size: 12px; color: #9aabba; }
+  .spec-val { font-size: 13px; font-weight: 500; color: var(--gray); text-align: right; }
+
+  /* WHAT CHANGED */
+  .change-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 48px; }
+  .change-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 22px 20px;
+    position: relative; overflow: hidden;
+  }
+  .change-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: var(--blue);
+  }
+  .change-card.gold::before { background: var(--gold); }
+  .change-card.navy::before { background: var(--navy); }
+  .change-card .cc-label {
+    font-size: 9px; letter-spacing: 1.8px; text-transform: uppercase;
+    color: #9aabba; margin-bottom: 8px;
+  }
+  .change-card .cc-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 600; color: var(--navy); line-height: 1; margin-bottom: 6px;
+  }
+  .change-card .cc-val.up { color: #2a8a4a; }
+  .change-card .cc-sub { font-size: 11px; color: #aab8c4; line-height: 1.45; }
+
+  /* COMPS TABLE */
+  .comps-table-wrap {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    box-shadow: 0 4px 24px rgba(48,87,167,0.06);
+    margin-bottom: 14px;
+  }
+  table.ct { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.ct thead tr { background: var(--navy); }
+  table.ct thead th {
+    padding: 13px 14px; text-align: left;
+    font-size: 9px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: rgba(255,255,255,0.72);
+  }
+  table.ct tbody tr { border-bottom: 1px solid var(--border); transition: background 0.15s; }
+  table.ct tbody tr:last-child { border-bottom: none; }
+  table.ct tbody tr:hover { background: var(--blue-pale); }
+  table.ct tbody tr.highlight-row { background: #FFFBF0; }
+  table.ct tbody tr.highlight-row:hover { background: #fff5d6; }
+  table.ct td { padding: 12px 14px; vertical-align: middle; }
+  td.price { font-weight: 500; color: var(--navy); }
+  td.psf { font-weight: 500; }
+
+  .badge {
+    display: inline-block; font-size: 8px; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 2px 7px; border-radius: 20px; margin-left: 6px; vertical-align: middle;
+  }
+  .badge-key { background: var(--gold); color: #5a4200; }
+  .badge-pending { background: #d4edff; color: #1a6fa3; }
+  .badge-active { background: #e8f5e8; color: #2a6a2a; }
+
+  .table-note {
+    font-size: 11px; color: #aab8c4; margin-bottom: 36px; padding-left: 4px;
+  }
+
+  /* PSF STRIP */
+  .psf-strip { display: grid; grid-template-columns: repeat(2,1fr); gap: 14px; margin-bottom: 48px; max-width: 560px; }
+  .psf-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px 18px; text-align: center;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .psf-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(48,87,167,0.09); }
+  .psf-card .p-lbl { font-size: 9px; letter-spacing: 1.8px; text-transform: uppercase; color: #9aabba; margin-bottom: 7px; }
+  .psf-card .p-val { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 600; color: var(--navy); line-height: 1; margin-bottom: 5px; }
+  .psf-card .p-sub { font-size: 10px; color: #aab8c4; line-height: 1.4; }
+  .psf-card.featured { border-top: 3px solid var(--gold); background: #FFFBF0; }
+
+  /* COMP NARRATIVE */
+  .comp-cards { display: flex; flex-direction: column; gap: 14px; margin-bottom: 40px; }
+  .comp-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    display: grid; grid-template-columns: 6px 1fr;
+    transition: box-shadow 0.2s;
+  }
+  .comp-card:hover { box-shadow: 0 6px 20px rgba(48,87,167,0.09); }
+  .comp-stripe { background: var(--blue); }
+  .comp-stripe.gold { background: var(--gold); }
+  .comp-body { padding: 20px 24px; }
+  .comp-head {
+    display: flex; align-items: flex-start;
+    justify-content: space-between; gap: 16px; margin-bottom: 8px;
+  }
+  .comp-head h4 {
+    font-family: 'Playfair Display', serif; font-size: 15px;
+    font-weight: 600; color: var(--navy); line-height: 1.2;
+  }
+  .comp-chip { flex-shrink: 0; text-align: right; }
+  .comp-price { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 600; color: var(--navy); }
+  .comp-psf { font-size: 11px; color: var(--tan); margin-top: 1px; }
+  .comp-meta-row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+  .comp-meta-item { font-size: 11px; color: #9aabba; }
+  .comp-meta-item strong { color: var(--gray); font-weight: 500; }
+  .comp-body p { font-size: 13px; line-height: 1.72; color: var(--gray); }
+
+  /* PRICING SECTION */
+  .pricing-section { padding-bottom: 16px; }
+
+  .pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 28px; }
+
+  .price-tier {
+    border: 1px solid var(--border); border-radius: 14px;
+    padding: 28px 30px; background: var(--white); position: relative;
+  }
+  .price-tier.recommended {
+    border-color: var(--gold); border-width: 2px;
+    background: #FFFBF0;
+  }
+  .tier-flag {
+    position: absolute; top: -12px; left: 24px;
+    background: var(--gold); color: #5a4200;
+    font-size: 9px; font-weight: 700; letter-spacing: 1.2px;
+    text-transform: uppercase; padding: 3px 12px; border-radius: 20px;
+  }
+  .tier-label {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--tan); margin-bottom: 6px;
+  }
+  .tier-price {
+    font-family: 'Playfair Display', serif; font-size: 34px;
+    font-weight: 700; color: var(--navy); line-height: 1; margin-bottom: 14px;
+  }
+  .tier-price.gold { color: var(--gold-dark); }
+  .tier-desc { font-size: 13px; line-height: 1.7; color: var(--gray); }
+  .tier-bullets { margin-top: 14px; display: flex; flex-direction: column; gap: 7px; }
+  .tier-bullet { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; color: var(--gray); }
+  .tier-bullet::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--blue); flex-shrink: 0; margin-top: 7px; }
+  .price-tier.recommended .tier-bullet::before { background: var(--gold-dark); }
+
+  .strategy-note {
+    background: var(--blue-pale); border: 1px solid var(--border);
+    border-left: 4px solid var(--blue); border-radius: 10px;
+    padding: 20px 24px; margin-bottom: 48px; font-size: 13px; line-height: 1.7;
+  }
+  .strategy-note strong { color: var(--navy); font-weight: 500; }
+
+  /* CONCLUSION BANNER */
+  .conclusion-banner {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    border-radius: 18px; padding: 50px 52px; margin-bottom: 60px;
+    position: relative; overflow: hidden;
+  }
+  .conclusion-banner::before {
+    content: ''; position: absolute; top: -60px; right: -40px;
+    width: 320px; height: 320px;
+    background: radial-gradient(circle, rgba(255,211,114,0.1) 0%, transparent 70%);
+  }
+  .conclusion-inner {
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 40px; align-items: center; position: relative; z-index: 2;
+  }
+  .conclusion-banner .section-label { color: var(--gold); margin-bottom: 6px; }
+  .conclusion-banner .section-title { color: #fff; font-size: 28px; margin-bottom: 18px; }
+  .conclusion-text p { font-size: 13.5px; color: rgba(255,255,255,0.78); line-height: 1.75; margin-bottom: 12px; }
+  .conclusion-text p:last-child { margin-bottom: 0; }
+
+  .value-box {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,211,114,0.28);
+    border-radius: 14px; padding: 30px 32px; text-align: center; min-width: 210px; flex-shrink: 0;
+  }
+  .vb-label { font-size: 9px; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 8px; }
+  .vb-range { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--gold); margin-bottom: 4px; line-height: 1.15; }
+  .vb-divider { height: 1px; background: rgba(255,211,114,0.2); margin: 14px 0; }
+  .vb-psf-label { font-size: 9px; letter-spacing: 1.8px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 5px; }
+  .vb-psf { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 600; color: rgba(255,255,255,0.85); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy-dark); padding: 34px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-brand { font-family: 'Playfair Display', serif; font-size: 18px; color: #fff; }
+  .footer-brand span { color: var(--gold); }
+  .footer-tagline { font-size: 10px; color: rgba(255,255,255,0.38); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 4px; }
+  .footer-contact { text-align: right; font-size: 12px; color: rgba(255,255,255,0.58); line-height: 1.85; }
+  .footer-contact a { color: var(--gold); text-decoration: none; }
+  .disclaimer {
+    background: #111d3a; padding: 16px 48px;
+    font-size: 10px; color: rgba(255,255,255,0.28); line-height: 1.6; text-align: center;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+  .hero-inner > * { animation: fadeUp 0.6s ease both; }
+  .hero-eyebrow { animation-delay: 0.05s; }
+  .hero h1 { animation-delay: 0.12s; }
+  .hero-address { animation-delay: 0.17s; }
+  .hero-price-block { animation-delay: 0.24s; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">Freedle <span>&</span> Associates</div>
+  <ul class="nav-links">
+    <li><a href="#overview">Your Home</a></li>
+    <li><a href="#market">The Market</a></li>
+    <li><a href="#comps">Comparables</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Comparative Market Analysis &nbsp;|&nbsp; April 2026</div>
+    <h1>What Is Your Home Worth Today?</h1>
+    <div class="hero-address">1130 Quince Street N &nbsp;&middot;&nbsp; Denver, CO 80220 &nbsp;&middot;&nbsp; East Montclair</div>
+    <div class="hero-price-block">
+      <div>
+        <div class="hero-range-label">Suggested Listing Range</div>
+        <div class="hero-range">$410,000 &ndash; $445,000</div>
+        <div class="hero-range-sub">Based on recent closed and pending sales in your neighborhood</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-stat-group">
+        <div class="hero-stat"><div class="lbl">Style</div><div class="val">Ranch</div></div>
+        <div class="hero-stat"><div class="lbl">Sq Ft</div><div class="val">1,128</div></div>
+        <div class="hero-stat"><div class="lbl">Bed / Bath</div><div class="val">3 / 1</div></div>
+        <div class="hero-stat"><div class="lbl">Garage</div><div class="val">2-Car</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <section class="intro-section" id="overview">
+    <div class="section-label">Your Home</div>
+    <div class="section-title">A Solid Asset in a Strong Neighborhood</div>
+
+    <div class="intro-grid">
+      <div class="intro-text">
+        <p>You purchased 1130 Quince Street N in October 2021 for $410,832. I want to be straightforward with you: values in this part of Denver for homes in your configuration have not moved dramatically over that period. Based on current comparable sales, the data puts your home in a range of $410,000 to $445,000 -- meaning you have held your value, but significant appreciation is not what the numbers show.</p>
+        <p>I also want to be clear that I have not been inside your home as of the time this report was prepared. The range above is based entirely on MLS data from comparable sales in your neighborhood. Where your home lands within that range -- or whether adjustments are needed -- will depend on what we find when I walk through it with you. Condition matters significantly at this price point.</p>
+      </div>
+
+      <div class="home-specs-card">
+        <h3>Your Property at a Glance</h3>
+        <div class="spec-row"><span class="spec-key">Address</span><span class="spec-val">1130 Quince St N, Denver 80220</span></div>
+        <div class="spec-row"><span class="spec-key">Subdivision</span><span class="spec-val">Manzel / East Montclair</span></div>
+        <div class="spec-row"><span class="spec-key">Year Built</span><span class="spec-val">1948</span></div>
+        <div class="spec-row"><span class="spec-key">Style</span><span class="spec-val">Ranch / Single Level</span></div>
+        <div class="spec-row"><span class="spec-key">Bedrooms / Baths</span><span class="spec-val">3 / 1</span></div>
+        <div class="spec-row"><span class="spec-key">Finished Square Feet</span><span class="spec-val">1,128 SF</span></div>
+        <div class="spec-row"><span class="spec-key">Basement</span><span class="spec-val">None</span></div>
+        <div class="spec-row"><span class="spec-key">Lot Size</span><span class="spec-val">0.13 Acres / 5,663 SF</span></div>
+        <div class="spec-row"><span class="spec-key">Parking</span><span class="spec-val">2-Car Detached Garage (Oversized)</span></div>
+        <div class="spec-row"><span class="spec-key">HOA</span><span class="spec-val">None</span></div>
+        <div class="spec-row"><span class="spec-key">Purchase Price (2021)</span><span class="spec-val">$410,832</span></div>
+      </div>
+    </div>
+
+    <div class="change-cards">
+      <div class="change-card">
+        <div class="cc-label">Purchase Price (Oct 2021)</div>
+        <div class="cc-val">$410,832</div>
+        <div class="cc-sub">What you paid at closing four years ago</div>
+      </div>
+      <div class="change-card gold">
+        <div class="cc-label">Suggested List Range (2026)</div>
+        <div class="cc-val">$410K &ndash; $445K</div>
+        <div class="cc-sub">Based on current comparable sales in East Montclair</div>
+      </div>
+      <div class="change-card navy">
+        <div class="cc-label">Market PSF Range</div>
+        <div class="cc-val">$359 &ndash; $492</div>
+        <div class="cc-sub">Per square foot across active 3-bed comps in the area</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- MARKET DATA -->
+  <section id="market">
+    <div class="section-label">The Market</div>
+    <div class="section-title">How Your Home Stacks Up Per Square Foot</div>
+
+    <div class="psf-strip">
+      <div class="psf-card featured">
+        <div class="p-lbl">Your Home at $435K List</div>
+        <div class="p-val">$386</div>
+        <div class="p-sub">Midpoint of suggested range &middot; 1,128 SF</div>
+      </div>
+      <div class="psf-card">
+        <div class="p-lbl">Closest Comp (1361 Spruce)</div>
+        <div class="p-val">$380</div>
+        <div class="p-sub">3/1 &middot; 1,158 SF &middot; Closed Sep 2025</div>
+      </div>
+
+    </div>
+
+    <p style="font-size:13px; max-width:760px; margin-bottom: 52px;">Three-bedroom, one-bath ranch homes in this zip code have been transacting between $429,000 and $450,000 when they are in solid condition and priced correctly at launch. Your home at 1,128 square feet is right in the middle of that comp pool. Pricing at or near the midpoint of the range -- around $425,000 to $435,000 -- puts you at a per-square-foot rate that is competitive but not aggressive.</p>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- COMPS TABLE -->
+  <section id="comps">
+    <div class="section-label">Comparable Sales</div>
+    <div class="section-title">Recent Sales in Your Neighborhood</div>
+    <p style="font-size:13px; max-width:760px; margin-bottom:22px;">The following closed and pending sales are the most relevant data points for pricing your home. Closed sales carry the most weight. We are looking specifically at single-family homes in the immediate area with similar size, bedroom count, and no HOA.</p>
+
+    <div class="comps-table-wrap">
+      <table class="ct">
+        <thead>
+          <tr>
+            <th>Address</th>
+            <th>Status</th>
+            <th>Sale Price</th>
+            <th>PSF</th>
+            <th>Bed / Bath</th>
+            <th>Fin. SF</th>
+            <th>DOM</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="highlight-row">
+            <td><strong>1361 Spruce St</strong><span class="badge badge-key">Closest Match</span></td>
+            <td>Closed</td>
+            <td class="price">$440,000</td>
+            <td class="psf">$380</td>
+            <td>3 / 1</td>
+            <td>1,158</td>
+            <td>16</td>
+            <td>Sep 2025</td>
+          </tr>
+          <tr>
+            <td>1365 Trenton St</td>
+            <td>Closed</td>
+            <td class="price">$445,000</td>
+            <td class="psf">$383</td>
+            <td>3 / 2</td>
+            <td>1,163</td>
+            <td>7</td>
+            <td>Nov 2025</td>
+          </tr>
+          <tr>
+            <td>1285 Roslyn St</td>
+            <td>Closed</td>
+            <td class="price">$500,000</td>
+            <td class="psf">$405</td>
+            <td>3 / 2</td>
+            <td>1,236</td>
+            <td>73</td>
+            <td>Feb 2026</td>
+          </tr>
+          <tr>
+            <td>1225 Roslyn St</td>
+            <td><span class="badge badge-pending">Pending</span></td>
+            <td class="price">$450,000</td>
+            <td class="psf">$359</td>
+            <td>3 / 2</td>
+            <td>1,255</td>
+            <td>0</td>
+            <td>Apr 2026</td>
+          </tr>
+          <tr>
+            <td>1380 Roslyn St</td>
+            <td>Closed</td>
+            <td class="price">$450,000</td>
+            <td class="psf">$405</td>
+            <td>3 / 1</td>
+            <td>1,111</td>
+            <td>3</td>
+            <td>May 2025</td>
+          </tr>
+          <tr>
+            <td>1267 Trenton St</td>
+            <td>Closed</td>
+            <td class="price">$449,900</td>
+            <td class="psf">$455</td>
+            <td>3 / 2</td>
+            <td>989</td>
+            <td>32</td>
+            <td>Oct 2025</td>
+          </tr>
+          <tr>
+            <td>1108 Roslyn St</td>
+            <td>Closed</td>
+            <td class="price">$429,000</td>
+            <td class="psf">$448</td>
+            <td>3 / 1</td>
+            <td>958</td>
+            <td>21</td>
+            <td>May 2025</td>
+          </tr>
+          <tr>
+            <td>1305 Tamarac St</td>
+            <td>Closed</td>
+            <td class="price">$450,000</td>
+            <td class="psf">$492</td>
+            <td>3 / 1</td>
+            <td>914</td>
+            <td>60</td>
+            <td>Apr 2025</td>
+          </tr>
+          <tr>
+            <td>1355 Rosemary St</td>
+            <td>Closed</td>
+            <td class="price">$400,000</td>
+            <td class="psf">$344</td>
+            <td>2 / 1</td>
+            <td>1,164</td>
+            <td>75</td>
+            <td>Aug 2025</td>
+          </tr>
+          <tr>
+            <td>1375 Rosemary St</td>
+            <td>Closed</td>
+            <td class="price">$392,000</td>
+            <td class="psf">$461</td>
+            <td>2 / 1</td>
+            <td>850</td>
+            <td>30</td>
+            <td>Dec 2025</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-note">Closed sales weighted above pending. Two Pontiac Street sales excluded -- they reflect a higher market segment and would skew the analysis. All data from REcolorado MLS.</p>
+
+    <!-- COMP NARRATIVES -->
+    <div class="section-label" style="margin-top: 36px;">What the Comps Tell Us</div>
+    <div class="section-title" style="margin-bottom: 20px;">The Key Sales, Explained</div>
+
+    <div class="comp-cards">
+
+      <div class="comp-card">
+        <div class="comp-stripe gold"></div>
+        <div class="comp-body">
+          <div class="comp-head">
+            <h4>1361 Spruce Street &nbsp;<span class="badge badge-key">Closest Match to Your Home</span></h4>
+            <div class="comp-chip"><div class="comp-price">$440,000</div><div class="comp-psf">$380 / SF &nbsp;&middot;&nbsp; Sep 2025</div></div>
+          </div>
+          <div class="comp-meta-row">
+            <span class="comp-meta-item">3 Bed / <strong>1 Bath</strong></span>
+            <span class="comp-meta-item"><strong>1,158 SF</strong> finished</span>
+            <span class="comp-meta-item"><strong>16</strong> days on market</span>
+            <span class="comp-meta-item">Kensington</span>
+          </div>
+          <p>This is the sale most similar to yours on paper -- same 3/1 configuration, nearly identical square footage. It closed at $440,000 in September 2025. However, this home was reported to be in excellent condition, which is a meaningful factor in where it landed. I have not seen your home yet, so I cannot tell you whether your condition is comparable. If it is, the upper end of the range is reachable. If there are deferred maintenance items or condition differences, we will need to account for that in the final list price.</p>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-stripe"></div>
+        <div class="comp-body">
+          <div class="comp-head">
+            <h4>1380 Roslyn Street</h4>
+            <div class="comp-chip"><div class="comp-price">$450,000</div><div class="comp-psf">$405 / SF &nbsp;&middot;&nbsp; May 2025</div></div>
+          </div>
+          <div class="comp-meta-row">
+            <span class="comp-meta-item">3 Bed / <strong>1 Bath</strong></span>
+            <span class="comp-meta-item"><strong>1,111 SF</strong> finished</span>
+            <span class="comp-meta-item"><strong>3</strong> days on market</span>
+            <span class="comp-meta-item">Kensington</span>
+          </div>
+          <p>A three-bed, one-bath ranch 17 square feet smaller than your home that sold for $450,000 in three days. Buyer demand was clearly there. Your additional square footage is an asset, but again -- condition at launch will determine whether this comp is a ceiling or a benchmark.</p>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-stripe"></div>
+        <div class="comp-body">
+          <div class="comp-head">
+            <h4>1108 Roslyn Street</h4>
+            <div class="comp-chip"><div class="comp-price">$429,000</div><div class="comp-psf">$448 / SF &nbsp;&middot;&nbsp; May 2025</div></div>
+          </div>
+          <div class="comp-meta-row">
+            <span class="comp-meta-item">3 Bed / <strong>1 Bath</strong></span>
+            <span class="comp-meta-item"><strong>958 SF</strong> finished</span>
+            <span class="comp-meta-item"><strong>21</strong> days on market</span>
+            <span class="comp-meta-item">Morris Montclair</span>
+          </div>
+          <p>Three-bed, one-bath, 170 square feet smaller than your home, and it cleared $429,000. Useful for establishing that smaller homes in this configuration are holding value. Your larger footprint supports a higher total price.</p>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-stripe"></div>
+        <div class="comp-body">
+          <div class="comp-head">
+            <h4>1365 Trenton Street &amp; 1285 Roslyn Street</h4>
+            <div class="comp-chip"><div class="comp-price">$445K &ndash; $500K</div><div class="comp-psf">3 Bed / 2 Bath comps</div></div>
+          </div>
+          <div class="comp-meta-row">
+            <span class="comp-meta-item">Both <strong>3 Bed / 2 Bath</strong></span>
+            <span class="comp-meta-item">1,163 &ndash; 1,236 SF</span>
+            <span class="comp-meta-item">Closed Nov 2025 &amp; Feb 2026</span>
+          </div>
+          <p>Both carry two bathrooms, which supports a higher price point. Your single-bath configuration warrants a discount from these. They establish that three-bedroom demand in the area has held through early 2026, but they are not direct benchmarks for your home.</p>
+        </div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-stripe"></div>
+        <div class="comp-body">
+          <div class="comp-head">
+            <h4>1355 Rosemary Street</h4>
+            <div class="comp-chip"><div class="comp-price">$400,000</div><div class="comp-psf">$344 / SF &nbsp;&middot;&nbsp; Aug 2025</div></div>
+          </div>
+          <div class="comp-meta-row">
+            <span class="comp-meta-item">2 Bed / 1 Bath</span>
+            <span class="comp-meta-item"><strong>1,164 SF</strong> finished</span>
+            <span class="comp-meta-item"><strong>75</strong> days on market</span>
+            <span class="comp-meta-item">East Colfax</span>
+          </div>
+          <p>A two-bedroom of similar size that took 75 days and sold at $400,000. This is the floor of the range -- a two-bedroom is a less attractive configuration, and the extended marketing time reflects that. Your three-bedroom home should perform above this sale.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="section-divider"></div>
+
+  <!-- PRICING STRATEGY -->
+  <section class="pricing-section" id="pricing">
+    <div class="section-label">Pricing Strategy</div>
+    <div class="section-title">How to Think About Where to List</div>
+
+    <div class="pricing-grid">
+      <div class="price-tier">
+        <div class="tier-label">Conservative End</div>
+        <div class="tier-price">$410,000 &ndash; $420,000</div>
+        <div class="tier-desc">Lists at or near what you paid in 2021. Appropriate if the home needs work or if you want the fastest possible sale with minimal time on market.</div>
+        <div class="tier-bullets">
+          <div class="tier-bullet">Broadest buyer pool -- includes FHA and lower-down-payment buyers</div>
+          <div class="tier-bullet">Likely to generate multiple offers if condition is solid</div>
+          <div class="tier-bullet">Least negotiating leverage on price or terms</div>
+        </div>
+      </div>
+
+      <div class="price-tier recommended">
+        <div class="tier-flag">Recommended Range</div>
+        <div class="tier-label">Market-Rate Entry</div>
+        <div class="tier-price gold">$425,000 &ndash; $445,000</div>
+        <div class="tier-desc">Positions the home at or slightly above the closest comparable sale. Supported by the data and leaves room to negotiate without leaving money on the table.</div>
+        <div class="tier-bullets">
+          <div class="tier-bullet">Aligns with $440,000 Spruce Street comp -- same 3/1 configuration</div>
+          <div class="tier-bullet">PSF of $377&ndash;$394 is in line with recent market activity</div>
+          <div class="tier-bullet">Gives you room to meet buyers on concessions or closing costs</div>
+          <div class="tier-bullet">Most likely to close cleanly through appraisal</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="strategy-note">
+      <strong>Important:</strong> I have not seen your home as of the time this report was prepared. The range above is based on comparable sales data only. Final list price will be set after I walk through the property with you. Condition relative to the comps -- particularly 1361 Spruce Street, which was in excellent shape -- is the primary variable that will determine where within this range we land.
+    </div>
+  </section>
+
+</div>
+
+<!-- CONCLUSION -->
+<div class="container">
+  <section style="padding-bottom: 60px;">
+    <div class="conclusion-banner">
+      <div class="conclusion-inner">
+        <div>
+          <div class="section-label">Bottom Line</div>
+          <div class="section-title">Our Pricing Recommendation</div>
+          <div class="conclusion-text">
+            <p>The data puts your home in a range of $410,000 to $445,000. Values in this area have been largely flat since your 2021 purchase, and that is what the numbers reflect. The closest comparable -- 1361 Spruce Street -- sold for $440,000, but it was in excellent condition. Until I see your home, I cannot tell you whether that figure is the right target or whether adjustments are needed.</p>
+            <p>I would like to schedule a walkthrough before we finalize anything. Once I have seen the property, I can give you a specific list price recommendation and a plan to get in front of buyers. Reach out anytime.</p>
+          </div>
+        </div>
+        <div class="value-box">
+          <div class="vb-label">Suggested List Range</div>
+          <div class="vb-range">$410,000<br>to $445,000</div>
+          <div class="vb-divider"></div>
+          <div class="vb-psf-label">Market PSF Range</div>
+          <div class="vb-psf">$363 &ndash; $394 / SF</div>
+          <div class="vb-divider"></div>
+          <div class="vb-psf-label">Recommended Launch</div>
+          <div class="vb-psf">$425K &ndash; $435K</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-brand">Freedle <span>&</span> Associates</div>
+    <div class="footer-tagline">Helping You Find Your Place.</div>
+  </div>
+  <div class="footer-contact">
+    <strong style="color:#fff;">Jake Freedle</strong> &nbsp;|&nbsp; Listing Agent, CNE<br>
+    <a href="tel:7209346583">720.934.6583</a> &nbsp;&middot;&nbsp;
+    <a href="mailto:jake@gofreedle.com">jake@gofreedle.com</a> &nbsp;&middot;&nbsp;
+    <a href="https://gofreedle.com">gofreedle.com</a>
+  </div>
+</footer>
+<div class="disclaimer">
+  Prepared by Jake Freedle, Freedle and Associates &nbsp;|&nbsp; April 2026 &nbsp;|&nbsp; All MLS data sourced from REcolorado. Data deemed reliable but not guaranteed. This analysis is based on available market data and is not a formal appraisal. Actual sale price may vary based on property condition, market timing, and buyer activity.
+</div>
+
+</body>
+</html>
